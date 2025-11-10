@@ -1,0 +1,90 @@
+#VRML_SIM R2020b utf8
+WorldInfo {
+  coordinateSystem "NUE"
+}
+Viewpoint {
+  orientation 0.9832949983096428 -0.16342963089387635 -0.08013552299156139 5.3982108608869215
+  position 0.21573734214517087 1.4454745317904645 1.1791835753510815
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorAppearance Appearance {
+    material Material {
+      diffuseColor 0.1 0.1 0.1
+    }
+  }
+  wallThickness 0.05
+}
+Solid {
+  translation 0 0.09 0
+  children [
+    Shape {
+      geometry Box {
+        size 0.1 0.2 0.5
+      }
+    }
+  ]
+  name "solid(1)"
+  boundingObject Box {
+    size 0.1 0.2 0.5
+  }
+  physics Physics {
+  }
+}
+E-puck {
+  translation -0.390016 0 -0.4
+  rotation 0 1 0 -1.57
+  controller "q_learning"
+  supervisor TRUE
+  groundSensorsSlot [
+    DistanceSensor {
+      translation -0.02 -0.01 -0.005
+      name "gs2"
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.02 0.01 -0.005
+      name "gs1"
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.02 0 -0.005
+      name "gs0"
+      type "infra-red"
+    }
+  ]
+}
+DEF start Solid {
+  translation -0.4 0 -0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.3 0.5 0.7
+        }
+      }
+      geometry Box {
+        size 0.2 0.001 0.2
+      }
+    }
+  ]
+}
+DEF end Solid {
+  translation 0.4 0 0.4
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.8 0.7 0
+        }
+      }
+      geometry Box {
+        size 0.2 0.001 0.2
+      }
+    }
+  ]
+  name "end"
+}
